@@ -1,34 +1,50 @@
+# Security updates only: open-pull-requests-limit 0 disables routine version bumps.
 version: 2
 updates:
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
       interval: "weekly"
-    commit-message:
-      prefix: "chore"
-    ignore:
-      - dependency-name: "*"
-        update-types:
-        - "version-update:semver-major"
-        - "version-update:semver-minor"
+      day: "friday"
+      time: "01:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 0
+    labels:
+      - "ok-to-test"
+    groups:
+      go-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
-  - package-ecosystem: github-actions
-    directory: /
+  - package-ecosystem: "gomod"
+    directory: "/tools"
     schedule:
-      interval: daily
-    commit-message:
-      prefix: "chore"
-      
-  - package-ecosystem: docker
-    directory: /
+      interval: "weekly"
+      day: "friday"
+      time: "01:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 0
+    labels:
+      - "ok-to-test"
+    groups:
+      go-tools-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: daily
-    commit-message:
-      prefix: "chore"
-      
-  - package-ecosystem: gomod
-    directory: /tools
-    schedule:
-      interval: daily
-    commit-message:
-      prefix: "chore"
+      interval: "weekly"
+      day: "friday"
+      time: "01:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 0
+    labels:
+      - "ok-to-test"
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
